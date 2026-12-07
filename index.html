@@ -75,8 +75,8 @@ dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%
 <p class="kicker">Correo aéreo · Bogotá → Adelaide</p>
 <h1>Feliz Navidad adelantada,<em>Mafe</em></h1>
 <button id="sobre"><span>M</span><small>Tienes correo. Toca para abrir</small></button>
-<div id="nota" hidden><p class="carta">Sé que la Navidad lejos de casa se siente distinta, así que te empaqué un poquito de Colombia: una postal por día hasta el 25.</p>
-<p class="carta">Sin compromisos. No tienes que responder nada ni abrirlas todas. Solo quería que tuvieras algo bonito de alguien que te estima.</p></div>
+<div id="nota" hidden><p class="carta">Sé que la Navidad lejos de casa se siente distinta, así que te armé esto con un poquito de Colombia: una postal por día hasta el 25.</p>
+<p class="carta">Sin compromiso, no tienes que responderme nada ni abrirlas todas. Solo quería que tuvieras algo bonito de alguien que te quiere y te estima.</p></div>
 <div class="clocks"><div id="k1"><i></i>Adelaide, tú<b id="c1">--:--</b><span id="d1"></span></div><div id="k2"><i></i>Bogotá, yo<b id="c2">--:--</b><span id="d2"></span></div></div>
 <p class="ruta" id="dif"></p>
 <svg viewBox="0 0 320 90" role="img" aria-label="Ruta de un avión de papel de Bogotá a Adelaide">
@@ -87,37 +87,37 @@ dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%
 <p class="ruta" id="km" aria-live="polite"></p>
 <figure id="escena" aria-live="polite"></figure>
 <div class="grid" id="g"></div>
-<footer id="firma">Con cariño y sin afanes, desde Bogotá.<br><b>Santiago</b></footer>
+<footer id="firma">Con cariño, desde Bogotá.<br><b>RedOne</b></footer>
 </main>
 <dialog id="dlg"><h2 id="t"></h2><p id="m"></p><div id="extra"></div><button id="x">Cerrar</button></dialog>
 <script>
 // t: título, x: texto, f: fotos (carpeta media), v: video
 const S=[
-{"t": "Pecas reporta", "x": "Guau. Traducción oficial: Pecas te extraña igual que yo. Ha movido la cola cada vez que alguien dice «Mafe».", "f": ["pecas"], "a": "pecas"},
-{"t": "Gaby guarda tu puesto", "x": "Gaby también va a estar esperándote para cuando quieras volver. Sin afán, el puesto no se lo presta a nadie.", "f": ["gaby"], "a": "gaby", "b": {"t": "Bonus: la maleta", "x": "La maleta que compré con mi primer sueldo, estrenada como se debe: llenándola de cosas importantes. Qué buena inversión, jaja.", "f": ["maleta"]}},
-{"t": "Doña Claudia", "x": "Antes de que caminaras ya tenías quien te abrazara así. Doña Claudia te va a estar esperando, con ese mismo abrazo.", "f": ["bebe"], "a": "claudia"},
-{"t": "Don Álvaro", "x": "Don Álvaro también te espera. No encontré otra foto, lo siento, jaja. Menos mal en esta sale toda la familia.", "f": ["familia"], "a": "alvaro", "b": {"t": "Bonus: el colegio", "x": "Perdón por la calidad, jaja. Parece tomada con una papa, pero las risas se ven en alta definición.", "f": ["colegio"]}},
-{"t": "Dos angelitos", "x": "Tu perrito negro y tu gatico también te aman, desde donde sea que estén. Mira la escena: ya tienen su nubecita.", "f": ["nube1", "nube2", "gatico"], "a": "angeles"},
-{"t": "La primera de todas", "x": "Nuestra primera foto juntos. Yo sí que estaba feo, la vida me ayudó un poco, y a ti te mantuvo igual de linda, jajaja.", "f": ["primera"], "a": "yo"},
-{"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo para ti.", "f": []},
-{"t": "Estábamos muy jóvenes", "x": "Ese día estabas triste y ahí me quedé. Éramos muy jóvenes y yo no sabía mucho, pero sí escuchar (y decir bobadas hasta que te rieras). Hoy la distancia no me deja oírte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
-{"t": "Pequeña y capaz", "x": "Desde esta edad sabíamos que podías con todo. Mira esa pose: la señorita ya tenía planes.", "f": ["coletas"], "b": {"t": "Bueno, casi con todo", "x": "Menos aquella vez que lloraste porque sentiste que unos zapatos costosos no fueron buena compra, y don Álvaro te castigó. Una tragedia de talla internacional. Debe ser eso, claro.", "f": ["lila", "zapatos", "carita"]}},
+{"t": "Pecas reporta", "x": "Guau. Traducción: Pecas te extraña igual que yo. Se me puso a mover la cola apenas dije tu nombre, jdasjdja.", "f": ["pecas"], "a": "pecas"},
+{"t": "Gaby te espera", "x": "Gaby también te está esperando para cuando quieras volver. Ya me dijo que te guarda el puesto, sin afán.", "f": ["gaby"], "a": "gaby", "b": {"t": "Extra", "x": "La maleta que compré con mi primer sueldo, ya llena de tus cosas. Qué buena inversión ajsdkja.", "f": ["maleta"]}},
+{"t": "Doña Claudia", "x": "Doña Claudia también te espera con los brazos abiertos. Mira qué bonita foto, ya desde chiquita te abrazaba así.", "f": ["bebe"], "a": "claudia"},
+{"t": "Don Álvaro", "x": "Don Álvaro también te espera. No encontré otra foto de él, lo siento jsjsjs, pero al menos sale toda la familia.", "f": ["familia"], "a": "alvaro", "b": {"t": "Extra", "x": "Perdón por la calidad jdjsajd. Parece tomada con una papa, pero igual se nota que la estaban pasando bien.", "f": ["colegio"]}},
+{"t": "Tus dos angelitos", "x": "Tu perrito negro y tu gatico también te aman desde donde sea que estén. Ya los pusimos arriba, en su nubecita.", "f": ["nube1", "nube2", "gatico"], "a": "angeles"},
+{"t": "Nuestra primera foto", "x": "La primera foto que nos tomamos. Yo sí que estaba feo asjdkaj, la vida me ayudó un poquito. A ti te mantuvo igual de linda.", "f": ["primera"], "a": "yo"},
+{"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo, pero uno solo para ti.", "f": []},
+{"t": "Éramos muy jóvenes", "x": "Ese día estabas triste y yo estuve ahí para ti. Éramos muy chiquitos, yo no sabía qué decir y soltaba cualquier tontería para que te rieras. Ahora con la distancia no puedo escucharte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
+{"t": "Chiquita y capaz", "x": "Desde esta edad ya sabíamos que tú podías con todo. Mira esa pose, la señorita ya tenía planes jdasjdja.", "f": ["coletas"], "b": {"t": "Extra", "x": "Bueno, casi con todo. Menos cuando lloraste porque sentiste que unos zapatos carísimos no fueron buena compra y don Álvaro te castigó. Fue una tragedia, obviamente.", "f": ["lila", "zapatos", "carita"]}},
 {"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
-{"t": "Confesión nocturna", "x": "La verdad, en los días de las fotos que siguen yo me escapaba de la casa de noche. Tenía que decírtelo, xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
-{"t": "Mi foto favorita", "x": "Esta es mi favorita. Te la dejo de regalo, para que la guardes si quieres.", "f": ["gorraverde"], "d": "gorraverde"},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Cosas que aprendí contigo", "x": "La lista es corta, pero pesa. Toca para desdoblarla.", "f": [], "j": "aprendi"},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Trivia muy seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
+{"t": "Confesión", "x": "La verdad, en esos días yo me escapaba de la casa de noche y tenía que contártelo xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
+{"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Cosas que aprendí contigo", "x": "Son pocas, pero valen mucho. Toca para ver la primera.", "f": [], "j": "aprendi"},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Trivia seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
 {"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/results?search_query=Manuel+Medrano+La+Distancia", "lt": "▶ La distancia · Manuel Medrano"},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Pecas se reporta nuevamente", "x": "Guau, guau. Traducción: «tengo pruebas de que éramos un gran equipo, y de que tú tenías mejor filtro que yo».", "f": ["pecasmafe"]},
-{"t": "Cuenta regresiva", "x": "Esto es lo que falta para tu Navidad en Adelaide.", "f": [], "j": "cuenta"},
-{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
-{"t": "Feliz Navidad, Mafe", "x": "Aquí en Bogotá estamos Pecas, Gaby, doña Claudia, don Álvaro y yo, deseándote cosas bonitas. Brilla allá. Cuando quieras volver, y si quieres, habrá con quién celebrar.", "f": [], "a": "final"}
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Pecas otra vez", "x": "Guau guau. Traducción: tengo pruebas de que éramos un buen equipo, y de que tú tenías mejor filtro que yo sjdkasj.", "f": ["pecasmafe"]},
+{"t": "Cuenta regresiva", "x": "Esto es lo que falta para tu Navidad allá en Adelaide.", "f": [], "j": "cuenta"},
+{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Feliz Navidad, Mafe", "x": "Aquí en Bogotá estamos Pecas, Gaby, doña Claudia, don Álvaro y yo, deseándote lo mejor. Brilla mucho allá. Y cuando quieras volver, aquí hay con quién celebrar.", "f": [], "a": "final"}
 ];
 const $=i=>document.getElementById(i);
 let seen=[],todo=false,taps=0;
@@ -131,7 +131,7 @@ function draw(){
   b.className=(!o?'locked':seen.includes(n)?'seen':'')+(n==25?' last':'');
   b.innerHTML=n+'<small>'+(!o?'pronto':seen.includes(n)?'abierta':'ábreme')+'</small>';
   b.onclick=()=>{
-   if(!open(n)){show('Todavía va en camino','La postal '+n+' se abre el '+n+' de diciembre, hora de Adelaide.','Vale');return}
+   if(!open(n)){show('Todavía no','La postal '+n+' se abre el '+n+' de diciembre, hora de Adelaide.','Vale');return}
    if(!seen.includes(n))seen.push(n);
    try{localStorage.setItem('mafe',JSON.stringify(seen))}catch(e){}
    show(s.t,s.x,n==25?'Feliz Navidad':'Guardar postal');
@@ -168,7 +168,7 @@ function juego(s){
    const id=setInterval(()=>{b.textContent='1. '+t.slice(0,++i);if(i==t.length){clearInterval(id);b.classList.add('sol')}},70)}}
  if(s.j=='trivia'){const r=nodo('p','');r.setAttribute('aria-live','polite');
   ['Luciana','Celeste','Antonella'].forEach(n=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);
-   b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos, jaja. Intenta otra vez.';return}
+   b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos, jasdjkj. Intenta otra vez.';return}
     $('extra').querySelectorAll('.opcion').forEach(x=>x.remove());r.textContent=s.c.x;
     const i=new Image();i.src='media/celeste.jpg';i.alt='Celeste';i.className='foto';$('extra').appendChild(i)}})}
  if(s.j=='cuenta'){const p=nodo('p','','grande2');
@@ -199,7 +199,7 @@ const FIG={
  gaby:(x,y)=>persona(x,y,'#8fd3ee','#4a2c1f',.82,'Gaby',true),
  claudia:(x,y)=>persona(x,y,'#ff8d7e','#33201a',1,'Claudia',true),
  alvaro:(x,y)=>persona(x,y,'#c7aee8','#14100f',1.08,'Álvaro',false),
- yo:(x,y)=>persona(x,y,'#6b7f3f','#171212',1.05,'Santi',false)};
+ yo:(x,y)=>persona(x,y,'#6b7f3f','#171212',1.05,'RedOne',false)};
 const angel=(x,y,c,gato,d)=>`<g transform="translate(${x} ${y})"><g class="flota" style="animation-delay:${d}s"><ellipse cy="-25" rx="11" ry="3.5" fill="none" stroke="#ffd966" stroke-width="2.5"/><path d="M-11-2Q-34-20-30 6Q-22 12-10 7ZM11-2Q34-20 30 6Q22 12 10 7Z" fill="#fff" opacity=".85"/><circle cy="-6" r="13" fill="${c}"/>${gato?`<path d="M-12-11L-11-24-2-18ZM12-11L11-24 2-18Z" fill="${c}"/>`:`<ellipse cx="-12" cy="-8" rx="5" ry="9" fill="#2a211f"/><ellipse cx="12" cy="-8" rx="5" ry="9" fill="#2a211f"/>`}<path d="M-8-6q3 3 6 0M2-6q3 3 6 0" fill="none" stroke="${gato?'#444':'#fff'}" stroke-width="1.5" stroke-linecap="round"/><circle cy="0" r="2" fill="#ff8f8f"/><path d="M-22 12a9 9 0 0 1 10-8a13 13 0 0 1 23 0a9 9 0 0 1 11 8q0 6-8 6h-28q-8 0-8-6Z" fill="#e9efff"/></g></g>`;
 function lienzo(q,final){
  const ang=q.includes('angeles'),gente=q.filter(k=>FIG[k]),paso=320/(gente.length+1),talla=gente.length>4?.82:1;
@@ -217,8 +217,8 @@ function escena(){
  const hay=k=>seen.some(n=>S[n-1].a==k);
  const q=['pecas','gaby','claudia','alvaro','angeles'].filter(hay);
  const santi=hay('yo')?'<div class="fuera"><svg class="dib" data-k="yo" viewBox="-35 -90 70 135" width="90" height="170">'+FIG.yo(0,0)+'</svg></div>':'';
- $('escena').innerHTML=(!q.length&&!santi)?'<figcaption>Aquí va a ir apareciendo alguien con cada postal.</figcaption>':
-  (fin?'<figcaption class="grande">Bogotá te manda fuerza. Vas muy bien, Mafe.</figcaption>':'')+lienzo(q,fin)+santi+(fin?'<figcaption>Aquí, para cuando decidas volver.</figcaption>':'')}
+ $('escena').innerHTML=(!q.length&&!santi)?'<figcaption>Aquí van a ir llegando todos con cada postal.</figcaption>':
+  (fin?'<figcaption class="grande">Desde Bogotá te mandamos mucha fuerza. Vas muy bien, Mafe.</figcaption>':'')+lienzo(q,fin)+santi+(fin?'<figcaption>Aquí te esperamos, cuando quieras volver.</figcaption>':'')}
 $('firma').onclick=()=>{if(++taps==5){todo=true;draw()}};
 function reloj(){
  [['1','Australia/Adelaide'],['2','America/Bogota']].forEach(([i,z])=>{const n=new Date();
