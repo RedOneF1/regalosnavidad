@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>Navidad para Mafe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Karla:wght@400;700&display=swap">
+<style>
+/* Un correo aéreo de Colombia a Australia: noche azul, estampillas, ruta de vuelo */
+:root{color-scheme:dark;--bg:#0f1b3d;--card:#182857;--ink:#fbf6e9;--soft:#aebbe0;--sun:#ffc94a;--coral:#ff7a6b;--paper:#fbf3df;--pink:#16234a}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Karla,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,9vw,3.2rem);text-align:center}h1 em{color:var(--coral);display:block}
+.kicker{text-align:center;color:var(--sun);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;margin:0 0 10px}
+p.carta{text-align:center;margin:16px auto;max-width:34em}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.clocks div{background:var(--card);border-radius:12px;padding:10px;text-align:center;color:var(--soft);font-size:.85rem;min-width:0}
+.clocks b{display:block;color:var(--ink);font:500 1.7rem Fraunces,serif;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+.ruta{text-align:center;color:var(--soft);font-size:.9rem;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid button{aspect-ratio:4/5;min-width:0;background:var(--paper);color:var(--pink);border:3px dashed var(--bg);outline:3px solid var(--paper);outline-offset:-1px;font:500 1.5rem Fraunces,serif;cursor:pointer;padding:0}
+.grid button small{display:block;font:700 .6rem Karla,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.grid button.locked{background:var(--card);outline-color:var(--card);color:var(--soft)}
+.grid button.seen{background:var(--sun);outline-color:var(--sun)}
+.grid button.last{grid-column:span 5;aspect-ratio:auto;padding:18px}
+button:focus-visible{outline:3px solid var(--coral)}
+dialog{width:min(90vw,420px);border:0;border-radius:6px;background:var(--paper);color:var(--pink);padding:26px 22px;text-align:center;border-top:10px solid var(--coral)}
+dialog::backdrop{background:#060b1dcc}
+dialog h2{font-size:1.6rem;margin-bottom:10px}
+dialog button{margin-top:10px;background:var(--pink);color:var(--paper);border:0;border-radius:99px;padding:10px 24px;font:700 1rem Karla,sans-serif;cursor:pointer}
+.sky{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1}
+.clocks div.dia{background:#ffe3a3;color:#4a3a10}.clocks div.dia b{color:#16234a}
+.clocks i{display:block;width:22px;height:22px;margin:0 auto 4px;border-radius:50%;box-shadow:inset -7px -3px 0 0 #fbf6e9}
+.clocks .dia i{background:#ff9f1c;box-shadow:0 0 0 4px #ff9f1c55}
+#sobre[hidden]{display:none}
+#sobre{display:block;margin:8px auto 24px;width:min(100%,340px);aspect-ratio:3/2;border:0;border-radius:8px;cursor:pointer;color:#16234a;font:700 1rem Karla,sans-serif;
+ background:linear-gradient(160deg,transparent 49.5%,#0002 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.5%,#0002 50%,transparent 51%) right/50% 100% no-repeat,#fbf3df;border-bottom:8px solid #ff7a6b}
+#sobre span{display:inline-block;background:#ff7a6b;border-radius:50%;width:84px;height:84px;line-height:84px;font:italic 500 1.5rem/84px Fraunces,serif;animation:late 2s infinite}
+#sobre small{display:block;margin-top:14px}
+@keyframes late{50%{transform:scale(1.08)}}
+.velas{display:flex;justify-content:center;gap:14px;margin:18px 0 6px}
+.velas button{background:none!important;border:0;padding:0!important;margin:0!important;width:22px;height:70px;position:relative;cursor:pointer}
+.velas button::after{content:"";position:absolute;bottom:0;left:4px;width:14px;height:40px;background:#ff7a6b;border-radius:3px}
+.velas button.on::before{content:"";position:absolute;top:6px;left:5px;width:12px;height:20px;background:#ffb000;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 18px 6px #ffc94a99;animation:late .7s infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+figure{margin:0 0 22px;text-align:center;color:var(--soft)}
+.grande{font:500 1.5rem Fraunces,serif;color:var(--sun);margin-bottom:8px}
+.foto{box-sizing:border-box;display:block;max-width:100%;max-height:60vh;margin:12px auto;border:6px solid #fff;box-shadow:0 4px 14px #0004;border-radius:3px}
+.dib{background:#16234a;border-radius:10px;margin-top:10px}.dib text{fill:#fbf6e9;font:700 11px Karla,sans-serif}
+.salta{animation:salta 1.6s ease-in-out infinite}@keyframes salta{50%{transform:translateY(-5px)}}
+.cola{transform-origin:16px 28px;animation:cola .4s ease-in-out infinite alternate}@keyframes cola{to{transform:rotate(18deg)}}
+dialog{box-sizing:border-box;max-height:90vh;overflow:auto}
+footer{text-align:center;margin-top:30px;color:var(--soft)}
+.dib{background:none;display:block;margin:10px auto;max-width:420px;filter:drop-shadow(0 8px 18px #0006)}.dib text{fill:#fff;font:700 12px Karla,sans-serif}
+.bajar{display:inline-block;margin:4px 0 8px;background:#ff7a6b;color:#16234a;font-weight:700;padding:10px 22px;border-radius:99px;text-decoration:none}
+.late{transform-origin:0 8px;animation:late 1.4s ease-in-out infinite}.flota{animation:flota 3s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-8px)}}
+.luz{animation:luz 1.2s ease-in-out infinite alternate}@keyframes luz{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.corre{position:fixed;left:0;top:0;z-index:9;pointer-events:none}
+dialog h3{font:500 1.25rem Fraunces,serif;margin:22px 0 4px;border-top:2px dashed #ff7a6b;padding-top:16px}
+.fuera{display:flex;justify-content:flex-end;margin-top:-30px;padding-right:12px}.fuera .dib{margin:0;width:90px;filter:none}
+dialog .opcion{display:block;width:100%;margin:8px 0}
+dialog .papel{display:block;width:100%;background:#fff;color:#16234a;border:2px dashed #ff7a6b;border-radius:6px;padding:26px 14px;font:italic 500 1.25rem Fraunces,serif}
+dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%)}
+.grande2{font:500 1.6rem Fraunces,serif;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<main>
+<p class="kicker">Correo aéreo · Bogotá → Adelaide</p>
+<h1>Feliz Navidad adelantada,<em>Mafe</em></h1>
+<button id="sobre"><span>M</span><small>Tienes correo. Toca para abrir</small></button>
+<div id="nota" hidden><p class="carta">Sé que la Navidad lejos de casa se siente distinta, así que te empaqué un poquito de Colombia: una postal por día hasta el 25.</p>
+<p class="carta">Sin compromisos. No tienes que responder nada ni abrirlas todas. Solo quería que tuvieras algo bonito de alguien que te estima.</p></div>
+<div class="clocks"><div id="k1"><i></i>Adelaide, tú<b id="c1">--:--</b><span id="d1"></span></div><div id="k2"><i></i>Bogotá, yo<b id="c2">--:--</b><span id="d2"></span></div></div>
+<p class="ruta" id="dif"></p>
+<svg viewBox="0 0 320 90" role="img" aria-label="Ruta de un avión de papel de Bogotá a Adelaide">
+<path id="p" d="M30 70 Q160 -20 290 70" fill="none" stroke="#aebbe0" stroke-width="2" stroke-dasharray="4 6"/>
+<circle cx="30" cy="70" r="5" fill="#ffc94a"/><circle cx="290" cy="70" r="5" fill="#ff7a6b"/>
+<text x="30" y="88" text-anchor="middle" fill="#fbf6e9" font-size="11">Bogotá</text><text x="290" y="88" text-anchor="middle" fill="#fbf6e9" font-size="11">Adelaide</text>
+<path id="av" d="M12 0L-10 -9L-4 0L-10 9Z" fill="#fbf6e9"/></svg>
+<p class="ruta" id="km" aria-live="polite"></p>
+<figure id="escena" aria-live="polite"></figure>
+<div class="grid" id="g"></div>
+<footer id="firma">Con cariño y sin afanes, desde Bogotá.<br><b>Santiago</b></footer>
+</main>
+<dialog id="dlg"><h2 id="t"></h2><p id="m"></p><div id="extra"></div><button id="x">Cerrar</button></dialog>
+<script>
+// t: título, x: texto, f: fotos (carpeta media), v: video
+const S=[
+{"t": "Pecas reporta", "x": "Guau. Traducción oficial: Pecas te extraña igual que yo. Ha movido la cola cada vez que alguien dice «Mafe».", "f": ["pecas"], "a": "pecas"},
+{"t": "Gaby guarda tu puesto", "x": "Gaby también va a estar esperándote para cuando quieras volver. Sin afán, el puesto no se lo presta a nadie.", "f": ["gaby"], "a": "gaby", "b": {"t": "Bonus: la maleta", "x": "La maleta que compré con mi primer sueldo, estrenada como se debe: llenándola de cosas importantes. Qué buena inversión, jaja.", "f": ["maleta"]}},
+{"t": "Doña Claudia", "x": "Antes de que caminaras ya tenías quien te abrazara así. Doña Claudia te va a estar esperando, con ese mismo abrazo.", "f": ["bebe"], "a": "claudia"},
+{"t": "Don Álvaro", "x": "Don Álvaro también te espera. No encontré otra foto, lo siento, jaja. Menos mal en esta sale toda la familia.", "f": ["familia"], "a": "alvaro", "b": {"t": "Bonus: el colegio", "x": "Perdón por la calidad, jaja. Parece tomada con una papa, pero las risas se ven en alta definición.", "f": ["colegio"]}},
+{"t": "Dos angelitos", "x": "Tu perrito negro y tu gatico también te aman, desde donde sea que estén. Mira la escena: ya tienen su nubecita.", "f": ["nube1", "nube2", "gatico"], "a": "angeles"},
+{"t": "La primera de todas", "x": "Nuestra primera foto juntos. Yo sí que estaba feo, la vida me ayudó un poco, y a ti te mantuvo igual de linda, jajaja.", "f": ["primera"], "a": "yo"},
+{"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo para ti.", "f": []},
+{"t": "Estábamos muy jóvenes", "x": "Ese día estabas triste y ahí me quedé. Éramos muy jóvenes y yo no sabía mucho, pero sí escuchar (y decir bobadas hasta que te rieras). Hoy la distancia no me deja oírte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
+{"t": "Pequeña y capaz", "x": "Desde esta edad sabíamos que podías con todo. Mira esa pose: la señorita ya tenía planes.", "f": ["coletas"], "b": {"t": "Bueno, casi con todo", "x": "Menos aquella vez que lloraste porque sentiste que unos zapatos costosos no fueron buena compra, y don Álvaro te castigó. Una tragedia de talla internacional. Debe ser eso, claro.", "f": ["lila", "zapatos", "carita"]}},
+{"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
+{"t": "Confesión nocturna", "x": "La verdad, en los días de las fotos que siguen yo me escapaba de la casa de noche. Tenía que decírtelo, xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
+{"t": "Mi foto favorita", "x": "Esta es mi favorita. Te la dejo de regalo, para que la guardes si quieres.", "f": ["gorraverde"], "d": "gorraverde"},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Cosas que aprendí contigo", "x": "La lista es corta, pero pesa. Toca para desdoblarla.", "f": [], "j": "aprendi"},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Trivia muy seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
+{"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/results?search_query=Manuel+Medrano+La+Distancia", "lt": "▶ La distancia · Manuel Medrano"},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Pecas se reporta nuevamente", "x": "Guau, guau. Traducción: «tengo pruebas de que éramos un gran equipo, y de que tú tenías mejor filtro que yo».", "f": ["pecasmafe"]},
+{"t": "Cuenta regresiva", "x": "Esto es lo que falta para tu Navidad en Adelaide.", "f": [], "j": "cuenta"},
+{"t": "Postal en camino", "x": "Esta todavía se está escribiendo.", "f": []},
+{"t": "Feliz Navidad, Mafe", "x": "Aquí en Bogotá estamos Pecas, Gaby, doña Claudia, don Álvaro y yo, deseándote cosas bonitas. Brilla allá. Cuando quieras volver, y si quieres, habrá con quién celebrar.", "f": [], "a": "final"}
+];
+const $=i=>document.getElementById(i);
+let seen=[],todo=false,taps=0;
+try{seen=JSON.parse(localStorage.getItem('mafe'))||[]}catch(e){}
+// Las casillas se abren según la fecha en Adelaide
+const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Adelaide',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const open=n=>todo||hoy()>='2026-12-'+String(n).padStart(2,'0');
+function draw(){
+ $('g').innerHTML='';
+ S.forEach((s,i)=>{const n=i+1,b=document.createElement('button'),o=open(n);
+  b.className=(!o?'locked':seen.includes(n)?'seen':'')+(n==25?' last':'');
+  b.innerHTML=n+'<small>'+(!o?'pronto':seen.includes(n)?'abierta':'ábreme')+'</small>';
+  b.onclick=()=>{
+   if(!open(n)){show('Todavía va en camino','La postal '+n+' se abre el '+n+' de diciembre, hora de Adelaide.','Vale');return}
+   if(!seen.includes(n))seen.push(n);
+   try{localStorage.setItem('mafe',JSON.stringify(seen))}catch(e){}
+   show(s.t,s.x,n==25?'Feliz Navidad':'Guardar postal');
+   if(n==7)velas();
+   medios(s);
+   corredor=s.a||null;
+   if(n==25)fiesta=Date.now()+8000;
+   draw()};
+  $('g').appendChild(b)});
+ escena();
+ const f=seen.length/25,p=$('p'),L=p.getTotalLength(),a=p.getPointAtLength(L*f),c=p.getPointAtLength(Math.min(L,L*f+1)),q=p.getPointAtLength(Math.max(0,L*f-1));
+ $('av').setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(c.y-q.y,c.x-q.x)*180/Math.PI})`);
+ $('km').textContent=f==1?'Aterrizó en Adelaide. Entrega completa.':'El avión lleva '+Math.round(f*KM).toLocaleString('es-CO')+' de '+KM.toLocaleString('es-CO')+' km. Estrellas encendidas: '+seen.length+'.';
+}
+function show(t,m,x){$('extra').innerHTML='';$('t').textContent=t;$('m').textContent=m;$('x').textContent=x;$('dlg').showModal()}
+$('x').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{$('extra').innerHTML='';const k=corredor;corredor=null;if(k&&k!='final')setTimeout(()=>correr(k),60)});
+function medios(s){
+ (s.f||[]).forEach(f=>{const i=new Image();i.src='media/'+f+'.jpg';i.alt=s.t;i.className='foto';$('extra').appendChild(i)});
+ if(s.v){const v=document.createElement('video');v.src=s.v;v.controls=true;v.playsInline=true;v.className='foto';$('extra').appendChild(v)}
+ if(s.d){const l=document.createElement('a');l.href='media/'+s.d+'.jpg';l.download='nuestra-foto.jpg';l.className='bajar';l.textContent='Descargar mi regalo';$('extra').appendChild(l)}
+ if(s.b){const h=document.createElement('h3');h.textContent=s.b.t;const q=document.createElement('p');q.textContent=s.b.x;$('extra').append(h,q);
+  s.b.f.forEach(f=>{const i=new Image();i.src='media/'+f+'.jpg';i.alt=s.b.t;i.className='foto';$('extra').appendChild(i)})}
+ juego(s);
+ if(s.a&&s.a!='final'){const d=document.createElement('div');d.innerHTML=lienzo([s.a],false);$('extra').appendChild(d)}
+ $('dlg').scrollTop=0}
+let corredor=null,reloj23=0;
+function nodo(tipo,texto,clase){const e=document.createElement(tipo);e.textContent=texto||'';if(clase)e.className=clase;$('extra').appendChild(e);return e}
+function juego(s){
+ clearInterval(reloj23);
+ if(s.l){const a=nodo('a',s.lt,'bajar');a.href=s.l;a.target='_blank';a.rel='noopener'}
+ if(s.j=='aprendi'){const b=nodo('button','Desdoblar la lista','papel');
+  b.onclick=()=>{b.disabled=true;b.textContent='1. ';const t='A saber que podía ser feliz.';let i=0;
+   const id=setInterval(()=>{b.textContent='1. '+t.slice(0,++i);if(i==t.length){clearInterval(id);b.classList.add('sol')}},70)}}
+ if(s.j=='trivia'){const r=nodo('p','');r.setAttribute('aria-live','polite');
+  ['Luciana','Celeste','Antonella'].forEach(n=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);
+   b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos, jaja. Intenta otra vez.';return}
+    $('extra').querySelectorAll('.opcion').forEach(x=>x.remove());r.textContent=s.c.x;
+    const i=new Image();i.src='media/celeste.jpg';i.alt='Celeste';i.className='foto';$('extra').appendChild(i)}})}
+ if(s.j=='cuenta'){const p=nodo('p','','grande2');
+  const t=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Adelaide'}));const d=Math.max(0,new Date(2026,11,25)-n);
+   p.textContent=d?`${Math.floor(d/864e5)} d ${Math.floor(d/36e5)%24} h ${Math.floor(d/6e4)%60} min ${Math.floor(d/1e3)%60} s`:'¡Ya es Navidad!'};
+  t();reloj23=setInterval(t,1000)}
+}
+function correr(k){
+ const destino=document.querySelector('#escena [data-k="'+k+'"]');
+ if(!destino||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ $('escena').scrollIntoView({block:'center'});
+ const r=destino.getBoundingClientRect(),c=document.createElement('div');
+ destino.style.visibility='hidden';
+ c.className='corre';
+ c.innerHTML='<svg class="dib" viewBox="-60 -90 120 140" width="110" height="128">'+(k=='angeles'?angel(0,0,'#33292a',false,0):FIG[k](0,0))+'</svg>';
+ document.body.appendChild(c);
+ const x0=innerWidth/2-55,y0=innerHeight-150,x1=r.left+r.width/2-55,y1=r.top+r.height/2-75;
+ const pasos=Array.from({length:13},(_,i)=>{const f=i/12;return{transform:`translate(${x0+(x1-x0)*f+Math.sin(f*Math.PI*3)*45*(1-f)}px,${y0+(y1-y0)*f-(i%2?22:0)}px) rotate(${i%2?9:i?-9:0}deg) scale(${1.4-.7*f})`}});
+ c.animate(pasos,{duration:2200,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{c.remove();const d=document.querySelector('#escena [data-k="'+k+'"]');if(d)d.style.visibility=''};
+}
+// Dibujos de la escena
+const corazon=(x,y,k,d)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="late" style="animation-delay:${d}s" d="M0 4C-8-6-18 5 0 17C18 5 8-6 0 4Z" fill="#ff7a8a"/></g>`;
+const gorro=(y)=>`<path d="M-13 ${y}Q0 ${y-24} 17 ${y-10}L12 ${y}Z" fill="#d93b4b"/><rect x="-15" y="${y-2}" width="29" height="5" rx="2.5" fill="#fff"/><circle cx="17" cy="${y-10}" r="4" fill="#fff"/>`;
+const cara=(y)=>`<circle cx="-5" cy="${y}" r="2" fill="#2b1d1a"/><circle cx="5" cy="${y}" r="2" fill="#2b1d1a"/><circle cx="-9" cy="${y+5}" r="3" fill="#ff8f8f" opacity=".6"/><circle cx="9" cy="${y+5}" r="3" fill="#ff8f8f" opacity=".6"/><path d="M-4 ${y+6}q4 5 8 0" fill="none" stroke="#2b1d1a" stroke-width="1.6" stroke-linecap="round"/>`;
+const persona=(x,y,ropa,pelo,k,nombre,largo)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="salta" style="animation-delay:-${x/200}s">${largo?`<path d="M-20-48Q-24-78 0-78T20-48Q24-24 16-20H-16Q-24-24-20-48Z" fill="${pelo}"/>`:''}<path d="M-20 22Q-20-30 0-30T20 22Q0 30-20 22Z" fill="${ropa}"/><path d="M-15-14Q-30-2-22 8M15-14Q30-2 22 8" fill="none" stroke="${ropa}" stroke-width="8" stroke-linecap="round"/><circle cy="-46" r="19" fill="#f4c6a0"/><path d="M-19-46Q-20-68 0-67T19-46Q6-60-19-46Z" fill="${pelo}"/>${cara(-45)}${gorro(-62)}</g><text y="41" text-anchor="middle">${nombre}</text></g>`;
+const FIG={
+ pecas:(x,y)=>`<g transform="translate(${x} ${y})"><g class="salta"><path class="cola" d="M16 12Q36 10 32-10" fill="none" stroke="#f0d3a4" stroke-width="7" stroke-linecap="round"/><ellipse cx="3" cy="10" rx="20" ry="18" fill="#f8e4bd"/><ellipse cx="-8" cy="25" rx="7" ry="5" fill="#fff4dc"/><ellipse cx="12" cy="25" rx="7" ry="5" fill="#fff4dc"/><circle cx="-4" cy="-14" r="17" fill="#f8e4bd"/><path d="M-17-26Q-32-22-24-8Q-18-12-13-23ZM9-26Q24-22 16-8Q10-12 5-23Z" fill="#dca66c"/><ellipse cx="-4" cy="-8" rx="9" ry="7" fill="#fff4dc"/>${cara(-18).replace(/M-4 -12q4 5 8 0/,'')}<ellipse cx="-4" cy="-11" rx="4" ry="3" fill="#b06a60"/><path d="M-15 3Q-4 9 10 2" fill="none" stroke="#5c6b2f" stroke-width="5" stroke-linecap="round"/></g><text y="41" text-anchor="middle">Pecas</text></g>`,
+ gaby:(x,y)=>persona(x,y,'#8fd3ee','#4a2c1f',.82,'Gaby',true),
+ claudia:(x,y)=>persona(x,y,'#ff8d7e','#33201a',1,'Claudia',true),
+ alvaro:(x,y)=>persona(x,y,'#c7aee8','#14100f',1.08,'Álvaro',false),
+ yo:(x,y)=>persona(x,y,'#6b7f3f','#171212',1.05,'Santi',false)};
+const angel=(x,y,c,gato,d)=>`<g transform="translate(${x} ${y})"><g class="flota" style="animation-delay:${d}s"><ellipse cy="-25" rx="11" ry="3.5" fill="none" stroke="#ffd966" stroke-width="2.5"/><path d="M-11-2Q-34-20-30 6Q-22 12-10 7ZM11-2Q34-20 30 6Q22 12 10 7Z" fill="#fff" opacity=".85"/><circle cy="-6" r="13" fill="${c}"/>${gato?`<path d="M-12-11L-11-24-2-18ZM12-11L11-24 2-18Z" fill="${c}"/>`:`<ellipse cx="-12" cy="-8" rx="5" ry="9" fill="#2a211f"/><ellipse cx="12" cy="-8" rx="5" ry="9" fill="#2a211f"/>`}<path d="M-8-6q3 3 6 0M2-6q3 3 6 0" fill="none" stroke="${gato?'#444':'#fff'}" stroke-width="1.5" stroke-linecap="round"/><circle cy="0" r="2" fill="#ff8f8f"/><path d="M-22 12a9 9 0 0 1 10-8a13 13 0 0 1 23 0a9 9 0 0 1 11 8q0 6-8 6h-28q-8 0-8-6Z" fill="#e9efff"/></g></g>`;
+function lienzo(q,final){
+ const ang=q.includes('angeles'),gente=q.filter(k=>FIG[k]),paso=320/(gente.length+1),talla=gente.length>4?.82:1;
+ const luces=Array.from({length:11},(_,i)=>{const x=20+i*30,y=34+Math.sin(i/10*Math.PI)*16;return `<circle class="luz" style="animation-delay:${i*.17}s" cx="${x}" cy="${y}" r="3.5" fill="${['#ffd966','#ff7a8a','#8fe3b0'][i%3]}"/>`}).join('');
+ return `<svg class="dib" viewBox="0 0 340 280" role="img" aria-label="Escena con ${q.join(', ')}">
+ <defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f77"/><stop offset=".65" stop-color="#7a5aa6"/><stop offset="1" stop-color="#ffb39b"/></linearGradient><clipPath id="arco"><path d="M8 270V150C8 60 80 6 170 6S332 60 332 150V270Q170 284 8 270Z"/></clipPath></defs>
+ <g clip-path="url(#arco)"><rect width="340" height="285" fill="url(#cie)"/>
+ <path d="M0 215Q60 130 125 190Q190 110 255 180Q300 140 340 185V285H0Z" fill="#4d5f8c"/><path d="M0 220Q90 185 180 215T340 205V285H0Z" fill="#4f9473"/><path d="M0 250Q110 225 220 250T340 242V285H0Z" fill="#3c7a5e"/>
+ <path d="M10 32Q170 70 330 32" fill="none" stroke="#fff" opacity=".4"/>${luces}
+ ${ang?`<g data-k="angeles">${angel(100,105,'#33292a',false,0)+angel(240,100,'#efeae2',true,-1.5)}</g>`:''}
+ ${corazon(40,120,.7,0)}${corazon(300,135,.55,.5)}${corazon(170,62,.8,.9)}
+ ${gente.map((k,i)=>`<g data-k="${k}" transform="translate(${10+paso*(i+1)} 218) scale(${talla})">${FIG[k](0,0)}</g>`).join('')}</g></svg>`}
+function escena(){
+ const fin=seen.includes(25);
+ const hay=k=>seen.some(n=>S[n-1].a==k);
+ const q=['pecas','gaby','claudia','alvaro','angeles'].filter(hay);
+ const santi=hay('yo')?'<div class="fuera"><svg class="dib" data-k="yo" viewBox="-35 -90 70 135" width="90" height="170">'+FIG.yo(0,0)+'</svg></div>':'';
+ $('escena').innerHTML=(!q.length&&!santi)?'<figcaption>Aquí va a ir apareciendo alguien con cada postal.</figcaption>':
+  (fin?'<figcaption class="grande">Bogotá te manda fuerza. Vas muy bien, Mafe.</figcaption>':'')+lienzo(q,fin)+santi+(fin?'<figcaption>Aquí, para cuando decidas volver.</figcaption>':'')}
+$('firma').onclick=()=>{if(++taps==5){todo=true;draw()}};
+function reloj(){
+ [['1','Australia/Adelaide'],['2','America/Bogota']].forEach(([i,z])=>{const n=new Date();
+  $('c'+i).textContent=n.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit',timeZone:z});
+  $('d'+i).textContent=n.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'short',timeZone:z});
+  const h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:z}).format(n);
+  $('k'+i).classList.toggle('dia',h>=6&&h<19)});
+ const min=z=>Date.parse(new Date().toLocaleString('en-US',{timeZone:z}));
+ $('dif').textContent='Vas '+((min('Australia/Adelaide')-min('America/Bogota'))/36e5).toLocaleString('es-CO')+' horas adelante de mí.';
+}
+// Distancia real entre las dos ciudades (fórmula de haversine)
+function distancia(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(x)))}
+function velas(){const d=document.createElement('div');d.className='velas';
+ for(let i=0;i<5;i++){const b=document.createElement('button');b.setAttribute('aria-label','Prender vela '+(i+1));b.onclick=()=>b.classList.add('on');d.appendChild(b)}
+ $('extra').appendChild(d)}
+// Cielo: una estrella grande por cada postal abierta; lluvia de luces el 25
+let fiesta=0;const cv=$('sky'),cx=cv.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function cielo(t){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight;
+ for(let i=0;i<70+seen.length;i++){const grande=i>=70,j=grande?seen[i-70]*13:i;
+  cx.globalAlpha=quieto?.6:.35+.35*Math.sin(t/700+j);cx.fillStyle=grande?'#ffc94a':'#fbf6e9';
+  cx.beginPath();cx.arc((j*137.5)%w,(j*89.3)%h,grande?3:1,0,7);cx.fill()}
+ if(Date.now()<fiesta&&!quieto){cx.globalAlpha=.9;for(let i=0;i<90;i++){cx.fillStyle=['#ffc94a','#ff7a6b','#fbf6e9'][i%3];cx.fillRect((i*97)%w,(t/5+i*53)%h,5,9)}}
+ requestAnimationFrame(cielo)}
+const KM=distancia(4.71,-74.07,-34.93,138.60);
+$('sobre').onclick=()=>{$('sobre').hidden=true;$('nota').hidden=false};
+requestAnimationFrame(cielo);
+reloj();draw();setInterval(reloj,10000);setInterval(()=>{if(!$('dlg').open)draw()},60000);
+</script>
+</body>
+</html>
