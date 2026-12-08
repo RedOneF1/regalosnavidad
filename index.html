@@ -169,7 +169,7 @@ function nodo(tipo,texto,clase){const e=document.createElement(tipo);e.textConte
 function juego(s){
  clearInterval(reloj23);
  if(s.j=='ruleta'){
-  const P=[['Un helado','Vale por un helado, cuando vuelvas.'],['Una película','Vale por una película y palomitas, cuando vuelvas.'],['Tinto y buñuelo','Vale por un tinto con buñuelo recién hecho, cuando vuelvas.'],['Una caminata','Vale por una caminata sin rumbo, cuando vuelvas.'],['Chocolate con queso','Vale por un chocolate con queso, cuando vuelvas.'],['Abrazo de Pecas','Vale por un abrazo de Pecas, que te extraña un montón.']];
+  const P=[['Un helado','Vale por un helado, cuando vuelvas.'],['Una cena','Vale por una cena en donde tú quieras, cuando vuelvas.'],['Ida a cine','Vale por una ida a cine, cuando vuelvas.'],['Un viajecito','Vale por un viajecito, cuando vuelvas.'],['Tú escoges','Vale por lo que tú escojas, cuando vuelvas.'],['Nada','Vale por nada. Salió el premio de no hacer nada, y eso también cuenta.']];
   const col=['#ff7a6b','#ffc94a','#8fd3ee','#8fe3b0','#c7aee8','#ffb39b'],R=Math.PI/180,pt=(a,r)=>[(r*Math.sin(a*R)).toFixed(1),(-r*Math.cos(a*R)).toFixed(1)];
   const trozos=P.map((p,i)=>{const a=i*60,b=a+60,[x1,y1]=pt(a,95),[x2,y2]=pt(b,95);
    return `<path d="M0 0L${x1} ${y1}A95 95 0 0 1 ${x2} ${y2}Z" fill="${col[i]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${a+30}) translate(0 -58)" text-anchor="middle" font-size="9" font-weight="700" fill="#16234a">${p[0].split(' ').map((w,j)=>`<tspan x="0" dy="${j?10:0}">${w}</tspan>`).join('')}</text>`}).join('');
