@@ -73,6 +73,11 @@ dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%
 .cupon{margin:12px auto;padding:14px;border:2px dashed #ff7a6b;border-radius:8px;background:#fff;color:#16234a}
 .cupon b{display:block;font:500 1.3rem Fraunces,serif}.cupon span{display:block;margin:4px 0}.cupon small{color:#66708f}
 @media (prefers-reduced-motion:reduce){.ruleta .rueda{transition:none}}
+
+.barra{height:8px;margin:12px 0;background:#ff7a6b;border-radius:4px;transform-origin:left;animation:barra 4s linear forwards}@keyframes barra{to{transform:scaleX(0)}}
+dialog .premio{display:block;width:100%;margin:8px 0;background:#fff;color:#16234a;border:2px solid #ffc94a;border-radius:8px;padding:12px;font:400 1rem Karla,sans-serif}
+.premio b{display:block;font:500 1.15rem Fraunces,serif}.premio span{display:block}
+.deseo{box-sizing:border-box;width:100%;margin:10px 0;padding:10px;border:2px solid #ffc94a;border-radius:8px;font:1rem Karla,sans-serif;background:#fff;color:#16234a}
 </style>
 </head>
 <body>
@@ -113,13 +118,13 @@ const S=[
 {"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
 {"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
 {"t": "Cosas que aprendí contigo", "x": "Son pocas, pero valen mucho. Toca para ver la primera.", "f": [], "j": "aprendi"},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Cómo llegar", "x": "De Bogotá a Adelaide hay 15.266 km. Elige cómo harías el viaje y te digo cuánto se demora.", "f": [], "j": "transporte"},
+{"t": "Aguinaldo", "x": "Hoy empieza la novena. Si ves el botón, tócalo rápido: el que dice «aguinaldo» primero gana.", "f": [], "j": "aguinaldo"},
+{"t": "Parte del clima", "x": "Cómo está el cielo en este momento, allá y acá.", "f": [], "j": "clima"},
 {"t": "Trivia seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
 {"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/results?search_query=Manuel+Medrano+La+Distancia", "lt": "▶ La distancia · Manuel Medrano"},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Un deseo", "x": "Escribe un deseo para el año que viene. Se queda guardado solo en este celular: nadie más lo lee, ni yo.", "f": [], "j": "deseo"},
+{"t": "Premios Mafe", "x": "Hoy se entregan unos premios muy serios. Toca cada uno para reclamarlo.", "f": [], "j": "premios"},
 {"t": "Pecas otra vez", "x": "Guau guau. Traducción: tengo pruebas de que éramos un buen equipo, y de que tú tenías mejor filtro que yo sjdkasj.", "f": ["pecasmafe"]},
 {"t": "Cuenta regresiva", "x": "Esto es lo que falta para tu Navidad allá en Adelaide.", "f": [], "j": "cuenta"},
 {"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
@@ -168,6 +173,27 @@ let corredor=null,reloj23=0;
 function nodo(tipo,texto,clase){const e=document.createElement(tipo);e.textContent=texto||'';if(clase)e.className=clase;$('extra').appendChild(e);return e}
 function juego(s){
  clearInterval(reloj23);
+ if(s.j=='transporte'){
+  const d=v=>Math.round(KM/v/24);
+  const O=[['Caminando','Caminando sin parar, unos '+d(5)+' días. Y el mar sigue en medio, así que ahí toca nadar.'],['En bicicleta','En bicicleta serían unos '+d(15)+' días, sin dormir. El mar también se interpone.'],['En avión','En avión, más de un día entero con escalas. Y sin buñuelo en la comida.'],['Teletransportador','0 segundos. Todavía no lo inventan, pero ahí vamos.']];
+  const r=nodo('p','','cupon');r.hidden=true;
+  O.forEach(([n,x])=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);b.onclick=()=>{r.hidden=false;r.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
+ if(s.j=='aguinaldo'){
+  const bar=nodo('div','','barra'),b=nodo('button','¡Aguinaldo!'),r=nodo('p','');let fin=false;
+  const t=setTimeout(()=>{if(fin)return;fin=true;b.disabled=true;r.textContent='Te gané el aguinaldo. Me debes un buñuelo, cuando vuelvas.'},4000);
+  b.onclick=()=>{if(fin)return;fin=true;clearTimeout(t);bar.style.animationPlayState='paused';r.textContent='Me ganaste el aguinaldo. La novena apenas empieza y tú ya vas ganando.'}}
+ if(s.j=='clima'){
+  const r=nodo('p','Consultando el cielo...');
+  const q=(la,lo)=>fetch('https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&current_weather=true').then(x=>x.json()).then(j=>Math.round(j.current_weather.temperature));
+  Promise.all([q(-34.93,138.6),q(4.71,-74.07)]).then(([a,b])=>{r.innerHTML='<b>Adelaide: '+a+' °C</b><br><b>Bogotá: '+b+' °C</b><br>'+(a>b?'Allá hace más calor que acá. Disfruta ese verano, yo me abrigo.':a<b?'Hoy acá hace más calor que allá. Raro, pero cierto.':'El mismo clima en los dos lados. Casualidad bonita.')}).catch(()=>{r.textContent='Hoy no pude consultar el clima. Seguro allá hay sol y acá llovizna, como siempre.'})}
+ if(s.j=='deseo'){
+  let g='';try{g=localStorage.getItem('mafe-deseo')||''}catch(e){}
+  const t=document.createElement('textarea');t.className='deseo';t.rows=3;t.maxLength=200;t.placeholder='Escribe aquí tu deseo...';t.value=g;$('extra').appendChild(t);
+  const r=nodo('p',g?'Tu deseo sigue guardado aquí. Puedes cambiarlo cuando quieras.':''),b=nodo('button','Mandar a las estrellas');
+  b.onclick=()=>{const v=t.value.trim();if(!v)return;try{localStorage.setItem('mafe-deseo',v)}catch(e){}r.textContent='Listo, ya salió para las estrellas. Quedó guardado solo en este celular: nadie más lo lee, ni yo.'}}
+ if(s.j=='premios'){
+  [['Premio a la valentía','Por armar su vida al otro lado del mundo.'],['Premio a la paciencia','Por haber aguantado a alguien que se escapaba de la casa de noche.'],['Premio a la mejor cara de foto','Con tapabocas solo se veían los ojos, y aun así salías bien.']].forEach(([n,x])=>{const b=nodo('button','Reclamar: '+n,'opcion');b.onclick=()=>{b.className='premio';b.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
+
  if(s.j=='ruleta'){
   const P=[['Un helado','Vale por un helado, cuando vuelvas.'],['Una cena','Vale por una cena en donde tú quieras, cuando vuelvas.'],['Ida a cine','Vale por una ida a cine, cuando vuelvas.'],['Un viajecito','Vale por un viajecito, cuando vuelvas.'],['Tú escoges','Vale por lo que tú escojas, cuando vuelvas.'],['Nada','Vale por nada. Salió el premio de no hacer nada, y eso también cuenta.']];
   const col=['#ff7a6b','#ffc94a','#8fd3ee','#8fe3b0','#c7aee8','#ffb39b'],R=Math.PI/180,pt=(a,r)=>[(r*Math.sin(a*R)).toFixed(1),(-r*Math.cos(a*R)).toFixed(1)];
