@@ -78,6 +78,7 @@ dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%
 dialog .premio{display:block;width:100%;margin:8px 0;background:#fff;color:#16234a;border:2px solid #ffc94a;border-radius:8px;padding:12px;font:400 1rem Karla,sans-serif}
 .premio b{display:block;font:500 1.15rem Fraunces,serif}.premio span{display:block}
 .deseo{box-sizing:border-box;width:100%;margin:10px 0;padding:10px;border:2px solid #ffc94a;border-radius:8px;font:1rem Karla,sans-serif;background:#fff;color:#16234a}
+dialog .papel{white-space:pre-line;text-align:left;line-height:1.7}
 </style>
 </head>
 <body>
@@ -100,6 +101,7 @@ dialog .premio{display:block;width:100%;margin:8px 0;background:#fff;color:#1623
 <div class="grid" id="g"></div>
 <footer id="firma">Con cariño, desde Bogotá.<br><b>RedOne</b></footer>
 </main>
+<form name="deseo" data-netlify="true" hidden><input name="deseo"></form>
 <dialog id="dlg"><h2 id="t"></h2><p id="m"></p><div id="extra"></div><button id="x">Cerrar</button></dialog>
 <script>
 // t: título, x: texto, f: fotos (carpeta media), v: video
@@ -117,13 +119,13 @@ const S=[
 {"t": "Si te contara", "x": "La verdad, en esos días yo me escapaba de la casa de noche y tenía que contártelo xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
 {"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
 {"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
-{"t": "Cosas que aprendí contigo", "x": "Son pocas, pero valen mucho. Toca para ver la primera.", "f": [], "j": "aprendi"},
+{"t": "Cosas que aprendí contigo", "x": "Son pocas, pero valen mucho. Toca para ver la lista.", "f": [], "j": "aprendi"},
 {"t": "Cómo llegar", "x": "De Bogotá a Adelaide hay 15.266 km. Elige cómo harías el viaje y te digo cuánto se demora.", "f": [], "j": "transporte"},
 {"t": "Aguinaldo", "x": "Hoy empieza la novena. Si ves el botón, tócalo rápido: el que dice «aguinaldo» primero gana.", "f": [], "j": "aguinaldo"},
 {"t": "Parte del clima", "x": "Cómo está el cielo en este momento, allá y acá.", "f": [], "j": "clima"},
 {"t": "Trivia seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
 {"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/watch?v=OTrZCDTBoaE&list=RDOTrZCDTBoaE&start_radio=1", "lt": "▶ La distancia · Manuel Medrano"},
-{"t": "Un deseo", "x": "Escribe un deseo para el año que viene. Se queda guardado solo en este celular: nadie más lo lee, ni yo.", "f": [], "j": "deseo"},
+{"t": "Un deseo", "x": "Escribe un deseo para el año que viene. Es tuyo: se queda en tu celular, y solo lo comparto yo si tú me lo envías.", "f": [], "j": "deseo"},
 {"t": "Premios Mafe", "x": "Hoy se entregan unos premios muy serios. Toca cada uno para reclamarlo.", "f": [], "j": "premios"},
 {"t": "Pecas otra vez", "x": "Guau guau. Traducción: tengo pruebas de que éramos un buen equipo, y de que tú tenías mejor filtro que yo sjdkasj.", "f": ["pecasmafe"]},
 {"t": "Cuenta regresiva", "x": "Esto es lo que falta para tu Navidad allá en Adelaide.", "f": [], "j": "cuenta"},
@@ -189,8 +191,12 @@ function juego(s){
  if(s.j=='deseo'){
   let g='';try{g=localStorage.getItem('mafe-deseo')||''}catch(e){}
   const t=document.createElement('textarea');t.className='deseo';t.rows=3;t.maxLength=200;t.placeholder='Escribe aquí tu deseo...';t.value=g;$('extra').appendChild(t);
-  const r=nodo('p',g?'Tu deseo sigue guardado aquí. Puedes cambiarlo cuando quieras.':''),b=nodo('button','Mandar a las estrellas');
-  b.onclick=()=>{const v=t.value.trim();if(!v)return;try{localStorage.setItem('mafe-deseo',v)}catch(e){}r.textContent='Listo, ya salió para las estrellas. Quedó guardado solo en este celular: nadie más lo lee, ni yo.'}}
+  const r=nodo('p',g?'Tu deseo sigue guardado aquí. Puedes cambiarlo cuando quieras.':''),b=nodo('button','Guardar en mi celular'),c=nodo('button','Enviárselo a RedOne (opcional)');
+  const guardar=()=>{const v=t.value.trim();if(v){try{localStorage.setItem('mafe-deseo',v)}catch(e){}}return v};
+  b.onclick=()=>{if(guardar())r.textContent='Listo, ya salió para las estrellas. Quedó guardado solo en este celular, nadie más lo lee.'};
+  c.onclick=()=>{const v=guardar();if(!v)return;c.disabled=true;
+   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'deseo','deseo':v}).toString()})
+    .then(x=>{if(!x.ok)throw 0;r.textContent='Enviado. Gracias por compartírmelo.'}).catch(()=>{c.disabled=false;r.textContent='No se pudo enviar ahora. Tu deseo sigue guardado en tu celular.'})}}
  if(s.j=='premios'){
   [['Premio a la valentía','Por armar su vida al otro lado del mundo.'],['Premio a la paciencia','Por aguantar a un tóxico durante tanto tiempo.'],['Premio a la más linda','Por ser linda siempre, con tapabocas o sin tapabocas.']].forEach(([n,x])=>{const b=nodo('button','Reclamar: '+n,'opcion');b.onclick=()=>{b.className='premio';b.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
 
@@ -210,8 +216,10 @@ function juego(s){
 
  if(s.l){const a=nodo('a',s.lt,'bajar');a.href=s.l;a.target='_blank';a.rel='noopener'}
  if(s.j=='aprendi'){const b=nodo('button','Desdoblar la lista','papel');
-  b.onclick=()=>{b.disabled=true;b.textContent='1. ';const t='A saber que podía ser feliz.';let i=0;
-   const id=setInterval(()=>{b.textContent='1. '+t.slice(0,++i);if(i==t.length){clearInterval(id);b.classList.add('sol')}},70)}}
+  const L=['Me enseñaste a ser feliz de nuevo.','Me enseñaste a manejar mi autoestima.','Me enseñaste a tener paciencia, jsjsjs.','Me enseñaste a amar.'];
+  b.onclick=()=>{b.disabled=true;b.textContent='';let n=0,i=0;
+   const id=setInterval(()=>{const t=L[n];b.textContent=L.slice(0,n).map((x,k)=>(k+1)+'. '+x).join('\n')+(n?'\n':'')+(n+1)+'. '+t.slice(0,++i);
+    if(i==t.length){n++;i=0;if(n==L.length){clearInterval(id);b.classList.add('sol')}}},45)}}
  if(s.j=='trivia'){const r=nodo('p','');r.setAttribute('aria-live','polite');
   ['Luciana','Celeste','Antonella'].forEach(n=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);
    b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos. Intenta otra vez.';return}
