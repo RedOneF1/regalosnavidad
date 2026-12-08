@@ -67,6 +67,12 @@ dialog .opcion{display:block;width:100%;margin:8px 0}
 dialog .papel{display:block;width:100%;background:#fff;color:#16234a;border:2px dashed #ff7a6b;border-radius:6px;padding:26px 14px;font:italic 500 1.25rem Fraunces,serif}
 dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%)}
 .grande2{font:500 1.6rem Fraunces,serif;font-variant-numeric:tabular-nums}
+
+.ruleta{position:relative;width:240px;margin:14px auto}.ruleta .rueda{transition:transform 3.5s cubic-bezier(.15,.7,.1,1)}
+.aguja{position:absolute;left:50%;top:-8px;margin-left:-9px;border:9px solid transparent;border-top:18px solid #16234a;z-index:2}
+.cupon{margin:12px auto;padding:14px;border:2px dashed #ff7a6b;border-radius:8px;background:#fff;color:#16234a}
+.cupon b{display:block;font:500 1.3rem Fraunces,serif}.cupon span{display:block;margin:4px 0}.cupon small{color:#66708f}
+@media (prefers-reduced-motion:reduce){.ruleta .rueda{transition:none}}
 </style>
 </head>
 <body>
@@ -102,10 +108,10 @@ const S=[
 {"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo, pero uno solo para ti.", "f": []},
 {"t": "Éramos muy jóvenes", "x": "Ese día estabas triste y yo estuve ahí para ti. Éramos muy chiquitos, yo no sabía qué decir y soltaba cualquier tontería para que te rieras. Ahora con la distancia no puedo escucharte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
 {"t": "Chiquita y capaz", "x": "Desde esta edad ya sabíamos que tú podías con todo. Mira esa pose, la señorita ya tenía planes.", "f": ["coletas"], "b": {"t": "Extra", "x": "Bueno, casi con todo. Menos cuando lloraste porque sentiste que unos zapatos carísimos no fueron buena compra y don Álvaro te castigó. Fue una tragedia, obviamente.", "f": ["lila", "zapatos", "carita"]}},
-{"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
+{"t": "Ruleta de deseos", "x": "Gira la ruleta y llévate un cupón para cuando vuelvas. Sin fecha de vencimiento y sin compromiso.", "f": [], "j": "ruleta"},
 {"t": "Si te contara", "x": "La verdad, en esos días yo me escapaba de la casa de noche y tenía que contártelo xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
 {"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
-{"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
+{"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
 {"t": "Cosas que aprendí contigo", "x": "Son pocas, pero valen mucho. Toca para ver la primera.", "f": [], "j": "aprendi"},
 {"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
 {"t": "Postal en camino", "x": "Esta todavía la estoy armando, vuelve pronto.", "f": []},
@@ -162,6 +168,20 @@ let corredor=null,reloj23=0;
 function nodo(tipo,texto,clase){const e=document.createElement(tipo);e.textContent=texto||'';if(clase)e.className=clase;$('extra').appendChild(e);return e}
 function juego(s){
  clearInterval(reloj23);
+ if(s.j=='ruleta'){
+  const P=[['Un helado','Vale por un helado, cuando vuelvas.'],['Una película','Vale por una película y palomitas, cuando vuelvas.'],['Tinto y buñuelo','Vale por un tinto con buñuelo recién hecho, cuando vuelvas.'],['Una caminata','Vale por una caminata sin rumbo, cuando vuelvas.'],['Chocolate con queso','Vale por un chocolate con queso, cuando vuelvas.'],['Abrazo de Pecas','Vale por un abrazo de Pecas, que te extraña un montón.']];
+  const col=['#ff7a6b','#ffc94a','#8fd3ee','#8fe3b0','#c7aee8','#ffb39b'],R=Math.PI/180,pt=(a,r)=>[(r*Math.sin(a*R)).toFixed(1),(-r*Math.cos(a*R)).toFixed(1)];
+  const trozos=P.map((p,i)=>{const a=i*60,b=a+60,[x1,y1]=pt(a,95),[x2,y2]=pt(b,95);
+   return `<path d="M0 0L${x1} ${y1}A95 95 0 0 1 ${x2} ${y2}Z" fill="${col[i]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${a+30}) translate(0 -58)" text-anchor="middle" font-size="9" font-weight="700" fill="#16234a">${p[0].split(' ').map((w,j)=>`<tspan x="0" dy="${j?10:0}">${w}</tspan>`).join('')}</text>`}).join('');
+  const caja=nodo('div','','ruleta');
+  caja.innerHTML=`<div class="aguja"></div><svg viewBox="-100 -100 200 200" class="rueda" aria-label="Ruleta de cupones">${trozos}<circle r="9" fill="#fff"/></svg>`;
+  const rueda=caja.querySelector('.rueda'),res=nodo('div','','cupon'),b=nodo('button','Girar la ruleta');
+  res.hidden=true;let giro=0,ocupado=false;
+  b.onclick=()=>{if(ocupado)return;ocupado=true;res.hidden=true;b.textContent='Girando...';
+   const i=Math.floor(Math.random()*6);giro+=360*5+((360-(giro%360))%360)-(i*60+30)+360;
+   rueda.style.transform=`rotate(${giro}deg)`;
+   setTimeout(()=>{res.innerHTML='<b>'+P[i][0]+'</b><span>'+P[i][1]+'</span><small>Sin fecha de vencimiento y sin compromiso.</small>';res.hidden=false;b.textContent='Girar otra vez';ocupado=false;},matchMedia('(prefers-reduced-motion:reduce)').matches?50:3700)}}
+
  if(s.l){const a=nodo('a',s.lt,'bajar');a.href=s.l;a.target='_blank';a.rel='noopener'}
  if(s.j=='aprendi'){const b=nodo('button','Desdoblar la lista','papel');
   b.onclick=()=>{b.disabled=true;b.textContent='1. ';const t='A saber que podía ser feliz.';let i=0;
