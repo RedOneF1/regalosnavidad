@@ -120,7 +120,7 @@ const S=[
 {"t": "Feliz Navidad, Mafe", "x": "Aquí en Bogotá estamos Pecas, Gaby, doña Claudia, don Álvaro y yo, deseándote lo mejor. Brilla mucho allá. Y cuando quieras volver, aquí hay con quién celebrar.", "f": [], "a": "final"}
 ];
 const $=i=>document.getElementById(i);
-let seen=[],todo=false,taps=0;
+let seen=[],todo=location.hash=='#todas',taps=0; // el enlace con #todas al final abre todo (solo para ti)
 try{seen=JSON.parse(localStorage.getItem('mafe'))||[]}catch(e){}
 // Las casillas se abren según la fecha en Adelaide
 const hoy=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Adelaide',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -245,6 +245,7 @@ function cielo(t){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight;
 const KM=distancia(4.71,-74.07,-34.93,138.60);
 $('sobre').onclick=()=>{$('sobre').hidden=true;$('nota').hidden=false};
 requestAnimationFrame(cielo);
+addEventListener('hashchange',()=>{todo=location.hash=='#todas';draw()});
 reloj();draw();setInterval(reloj,10000);setInterval(()=>{if(!$('dlg').open)draw()},60000);
 </script>
 </body>
