@@ -122,7 +122,7 @@ const S=[
 {"t": "Aguinaldo", "x": "Hoy empieza la novena. Si ves el botón, tócalo rápido: el que dice «aguinaldo» primero gana.", "f": [], "j": "aguinaldo"},
 {"t": "Parte del clima", "x": "Cómo está el cielo en este momento, allá y acá.", "f": [], "j": "clima"},
 {"t": "Trivia seria", "x": "Si hubiéramos tenido una hija, ¿cómo se habría llamado?", "f": [], "j": "trivia", "c": {"t": "Celeste", "x": "Me encontré la foto que hice en esa época con una aplicación que combinaba las caras. Salió Celeste, la hija que «según» íbamos a tener. La ciencia no la avala, pero qué risa y qué lindo recuerdo.", "f": ["celeste"]}},
-{"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/results?search_query=Manuel+Medrano+La+Distancia", "lt": "▶ La distancia · Manuel Medrano"},
+{"t": "Una canción", "x": "", "f": [], "l": "https://www.youtube.com/watch?v=OTrZCDTBoaE&list=RDOTrZCDTBoaE&start_radio=1", "lt": "▶ La distancia · Manuel Medrano"},
 {"t": "Un deseo", "x": "Escribe un deseo para el año que viene. Se queda guardado solo en este celular: nadie más lo lee, ni yo.", "f": [], "j": "deseo"},
 {"t": "Premios Mafe", "x": "Hoy se entregan unos premios muy serios. Toca cada uno para reclamarlo.", "f": [], "j": "premios"},
 {"t": "Pecas otra vez", "x": "Guau guau. Traducción: tengo pruebas de que éramos un buen equipo, y de que tú tenías mejor filtro que yo sjdkasj.", "f": ["pecasmafe"]},
@@ -175,7 +175,7 @@ function juego(s){
  clearInterval(reloj23);
  if(s.j=='transporte'){
   const d=v=>Math.round(KM/v/24);
-  const O=[['Caminando','Caminando sin parar, unos '+d(5)+' días. Y el mar sigue en medio, así que ahí toca nadar.'],['En bicicleta','En bicicleta serían unos '+d(15)+' días, sin dormir. El mar también se interpone.'],['En avión','En avión, más de un día entero con escalas. Y sin buñuelo en la comida.'],['Teletransportador','0 segundos. Todavía no lo inventan, pero ahí vamos.']];
+  const O=[['Caminando','Caminando sin parar, unos '+d(5)+' días. Y el mar sigue en medio, así que ahí toca nadar.'],['En bicicleta','En bicicleta serían unos '+d(15)+' días, sin dormir. El mar también se interpone.'],['En avión','En avión, más de un día entero con escalas.'],['Teletransportador','0 segundos. Todavía no lo inventan, pero ojalá, para verte.']];
   const r=nodo('p','','cupon');r.hidden=true;
   O.forEach(([n,x])=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);b.onclick=()=>{r.hidden=false;r.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
  if(s.j=='aguinaldo'){
@@ -192,7 +192,7 @@ function juego(s){
   const r=nodo('p',g?'Tu deseo sigue guardado aquí. Puedes cambiarlo cuando quieras.':''),b=nodo('button','Mandar a las estrellas');
   b.onclick=()=>{const v=t.value.trim();if(!v)return;try{localStorage.setItem('mafe-deseo',v)}catch(e){}r.textContent='Listo, ya salió para las estrellas. Quedó guardado solo en este celular: nadie más lo lee, ni yo.'}}
  if(s.j=='premios'){
-  [['Premio a la valentía','Por armar su vida al otro lado del mundo.'],['Premio a la paciencia','Por haber aguantado a alguien que se escapaba de la casa de noche.'],['Premio a la mejor cara de foto','Con tapabocas solo se veían los ojos, y aun así salías bien.']].forEach(([n,x])=>{const b=nodo('button','Reclamar: '+n,'opcion');b.onclick=()=>{b.className='premio';b.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
+  [['Premio a la valentía','Por armar su vida al otro lado del mundo.'],['Premio a la paciencia','Por aguantar a un tóxico durante tanto tiempo.'],['Premio a la más linda','Por ser linda siempre, con tapabocas o sin tapabocas.']].forEach(([n,x])=>{const b=nodo('button','Reclamar: '+n,'opcion');b.onclick=()=>{b.className='premio';b.innerHTML='<b>'+n+'</b><span>'+x+'</span>'}})}
 
  if(s.j=='ruleta'){
   const P=[['Un helado','Vale por un helado, cuando vuelvas.'],['Una cena','Vale por una cena en donde tú quieras, cuando vuelvas.'],['Ida a cine','Vale por una ida a cine, cuando vuelvas.'],['Un viajecito','Vale por un viajecito, cuando vuelvas.'],['Tú escoges','Vale por lo que tú escojas, cuando vuelvas.'],['Nada','Vale por nada. Salió el premio de no hacer nada, y eso también cuenta.']];
