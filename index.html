@@ -93,15 +93,15 @@ dialog .papel.sol{background:radial-gradient(circle at 50% 130%,#ffc94a,#fff 70%
 <script>
 // t: título, x: texto, f: fotos (carpeta media), v: video
 const S=[
-{"t": "Pecas reporta", "x": "Guau. Traducción: Pecas te extraña igual que yo. Se me puso a mover la cola apenas dije tu nombre, jdasjdja.", "f": ["pecas"], "a": "pecas"},
-{"t": "Gaby te espera", "x": "Gaby también te está esperando para cuando quieras volver. Ya me dijo que te guarda el puesto, sin afán.", "f": ["gaby"], "a": "gaby", "b": {"t": "Extra", "x": "La maleta que compré con mi primer sueldo, ya llena de tus cosas. Qué buena inversión ajsdkja.", "f": ["maleta"]}},
+{"t": "Pecas reporta", "x": "Guau. Traducción: Pecas te extraña igual que yo. Se me puso a mover la cola apenas dije tu nombre.", "f": ["pecas"], "a": "pecas"},
+{"t": "Gaby te espera", "x": "Gaby también te está esperando para cuando quieras volver. Ya me dijo que te guarda el puesto, sin afán.", "f": ["gaby"], "a": "gaby", "b": {"t": "Extra", "x": "La maleta que compré con mi primer sueldo, ya llena de tus cosas. Qué buena inversión.", "f": ["maleta"]}},
 {"t": "Doña Claudia", "x": "Doña Claudia también te espera con los brazos abiertos. Mira qué bonita foto, ya desde chiquita te abrazaba así.", "f": ["bebe"], "a": "claudia"},
-{"t": "Don Álvaro", "x": "Don Álvaro también te espera. No encontré otra foto de él, lo siento jsjsjs, pero al menos sale toda la familia.", "f": ["familia"], "a": "alvaro", "b": {"t": "Extra", "x": "Perdón por la calidad jdjsajd. Parece tomada con una papa, pero igual se nota que la estaban pasando bien.", "f": ["colegio"]}},
+{"t": "Don Álvaro", "x": "Don Álvaro también te espera. No encontré otra foto de él, lo siento, pero al menos sale toda la familia.", "f": ["familia"], "a": "alvaro", "b": {"t": "Extra", "x": "Perdón por la calidad. Parece tomada con una papa, pero igual se nota que la estaban pasando bien.", "f": ["colegio"]}},
 {"t": "Tus dos angelitos", "x": "Tu perrito negro y tu gatico también te aman desde donde sea que estén. Ya los pusimos arriba, en su nubecita.", "f": ["nube1", "nube2", "gatico"], "a": "angeles"},
 {"t": "Nuestra primera foto", "x": "La primera foto que nos tomamos. Yo sí que estaba feo asjdkaj, la vida me ayudó un poquito. A ti te mantuvo igual de linda.", "f": ["primera"], "a": "yo"},
 {"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo, pero uno solo para ti.", "f": []},
 {"t": "Éramos muy jóvenes", "x": "Ese día estabas triste y yo estuve ahí para ti. Éramos muy chiquitos, yo no sabía qué decir y soltaba cualquier tontería para que te rieras. Ahora con la distancia no puedo escucharte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
-{"t": "Chiquita y capaz", "x": "Desde esta edad ya sabíamos que tú podías con todo. Mira esa pose, la señorita ya tenía planes jdasjdja.", "f": ["coletas"], "b": {"t": "Extra", "x": "Bueno, casi con todo. Menos cuando lloraste porque sentiste que unos zapatos carísimos no fueron buena compra y don Álvaro te castigó. Fue una tragedia, obviamente.", "f": ["lila", "zapatos", "carita"]}},
+{"t": "Chiquita y capaz", "x": "Desde esta edad ya sabíamos que tú podías con todo. Mira esa pose, la señorita ya tenía planes.", "f": ["coletas"], "b": {"t": "Extra", "x": "Bueno, casi con todo. Menos cuando lloraste porque sentiste que unos zapatos carísimos no fueron buena compra y don Álvaro te castigó. Fue una tragedia, obviamente.", "f": ["lila", "zapatos", "carita"]}},
 {"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
 {"t": "Si te contara", "x": "La verdad, en esos días yo me escapaba de la casa de noche y tenía que contártelo xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
 {"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
@@ -168,7 +168,7 @@ function juego(s){
    const id=setInterval(()=>{b.textContent='1. '+t.slice(0,++i);if(i==t.length){clearInterval(id);b.classList.add('sol')}},70)}}
  if(s.j=='trivia'){const r=nodo('p','');r.setAttribute('aria-live','polite');
   ['Luciana','Celeste','Antonella'].forEach(n=>{const b=nodo('button',n,'opcion');$('extra').insertBefore(b,r);
-   b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos, jasdjkj. Intenta otra vez.';return}
+   b.onclick=()=>{if(n!='Celeste'){r.textContent='Nop. Ese nombre ni lo discutimos. Intenta otra vez.';return}
     $('extra').querySelectorAll('.opcion').forEach(x=>x.remove());r.textContent=s.c.x;
     const i=new Image();i.src='media/celeste.jpg';i.alt='Celeste';i.className='foto';$('extra').appendChild(i)}})}
  if(s.j=='cuenta'){const p=nodo('p','','grande2');
