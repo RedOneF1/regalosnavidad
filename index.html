@@ -79,6 +79,7 @@ dialog .premio{display:block;width:100%;margin:8px 0;background:#fff;color:#1623
 .premio b{display:block;font:500 1.15rem Fraunces,serif}.premio span{display:block}
 .deseo{box-sizing:border-box;width:100%;margin:10px 0;padding:10px;border:2px solid #ffc94a;border-radius:8px;font:1rem Karla,sans-serif;background:#fff;color:#16234a}
 dialog .papel{white-space:pre-line;text-align:left;line-height:1.7}
+.cupon .estado{display:block;margin:6px 0;font-style:normal;font-weight:700;color:#b3392b}
 </style>
 </head>
 <body>
@@ -102,6 +103,7 @@ dialog .papel{white-space:pre-line;text-align:left;line-height:1.7}
 <footer id="firma">Con cariño, desde Bogotá.<br><b>RedOne</b></footer>
 </main>
 <form name="deseo" data-netlify="true" hidden><input name="deseo"></form>
+<form name="cupon" data-netlify="true" hidden><input name="cupon"></form>
 <dialog id="dlg"><h2 id="t"></h2><p id="m"></p><div id="extra"></div><button id="x">Cerrar</button></dialog>
 <script>
 // t: título, x: texto, f: fotos (carpeta media), v: video
@@ -115,7 +117,7 @@ const S=[
 {"t": "Noche de velitas", "x": "Hoy en Colombia se prenden velitas. Toca cada una y pide un deseo, pero uno solo para ti.", "f": []},
 {"t": "Éramos muy jóvenes", "x": "Ese día estabas triste y yo estuve ahí para ti. Éramos muy chiquitos, yo no sabía qué decir y soltaba cualquier tontería para que te rieras. Ahora con la distancia no puedo escucharte igual, pero me alegra haber estado.", "f": [], "v": "media/recuerdo.mp4"},
 {"t": "Chiquita y capaz", "x": "Desde esta edad ya sabíamos que tú podías con todo. Mira esa pose, la señorita ya tenía planes.", "f": ["coletas"], "b": {"t": "Extra", "x": "Bueno, casi con todo. Menos cuando lloraste porque sentiste que unos zapatos carísimos no fueron buena compra y don Álvaro te castigó. Fue una tragedia, obviamente.", "f": ["lila", "zapatos", "carita"]}},
-{"t": "Ruleta de deseos", "x": "Gira la ruleta y llévate un cupón para cuando vuelvas. Sin fecha de vencimiento y sin compromiso.", "f": [], "j": "ruleta"},
+{"t": "Ruleta de deseos", "x": "Gira la ruleta y llévate un cupón para cuando vuelvas. Para que valga, tienes que enviármelo, así sé qué te debo. Sin fecha de vencimiento y sin compromiso.", "f": [], "j": "ruleta"},
 {"t": "Si te contara", "x": "La verdad, en esos días yo me escapaba de la casa de noche y tenía que contártelo xd. Por eso tuve tantos problemas en la casa.", "f": ["favorita", "noche"]},
 {"t": "Mi foto favorita", "x": "Esta es mi foto favorita de nosotros. Te la dejo de regalo, para que la guardes.", "f": ["gorraverde"], "d": "gorraverde"},
 {"t": "Viajera del tiempo", "x": "Vives quince horas y media en mi futuro. Tranquila, no me cuentes spoilers.", "f": []},
@@ -212,7 +214,11 @@ function juego(s){
   b.onclick=()=>{if(ocupado)return;ocupado=true;res.hidden=true;b.textContent='Girando...';
    const i=Math.floor(Math.random()*6);giro+=360*5+((360-(giro%360))%360)-(i*60+30)+360;
    rueda.style.transform=`rotate(${giro}deg)`;
-   setTimeout(()=>{res.innerHTML='<b>'+P[i][0]+'</b><span>'+P[i][1]+'</span><small>Sin fecha de vencimiento y sin compromiso.</small>';res.hidden=false;b.textContent='Girar otra vez';ocupado=false;},matchMedia('(prefers-reduced-motion:reduce)').matches?50:3700)}}
+   setTimeout(()=>{res.innerHTML='<b>'+P[i][0]+'</b><span>'+P[i][1]+'</span><small>Sin fecha de vencimiento y sin compromiso.</small><em class="estado">Todavía no es válido: para que cuente, envíaselo a RedOne.</em>';
+   const e=document.createElement('button');e.textContent='Enviar a RedOne para validarlo';
+   e.onclick=()=>{e.disabled=true;fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'cupon','cupon':P[i][0]+': '+P[i][1]}).toString()})
+    .then(x=>{if(!x.ok)throw 0;res.querySelector('.estado').textContent='✓ Cupón válido. Ya le llegó a RedOne.';e.remove()}).catch(()=>{e.disabled=false;res.querySelector('.estado').textContent='No se pudo enviar ahora, intenta otra vez para que sea válido.'})};
+   res.appendChild(e);res.hidden=false;b.textContent='Girar otra vez';ocupado=false;},matchMedia('(prefers-reduced-motion:reduce)').matches?50:3700)}}
 
  if(s.l){const a=nodo('a',s.lt,'bajar');a.href=s.l;a.target='_blank';a.rel='noopener'}
  if(s.j=='aprendi'){const b=nodo('button','Desdoblar la lista','papel');
