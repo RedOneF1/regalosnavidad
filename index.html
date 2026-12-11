@@ -328,12 +328,66 @@ footer#firma small{display:block;margin-top:20px;font:700 .62rem Karla,sans-seri
 #musica{background:rgba(11,18,48,.82);backdrop-filter:blur(8px);border:1px solid var(--linea);color:var(--tinta);letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
 #reset{background:none;border:1px dashed var(--linea);color:var(--suave);border-radius:99px;padding:6px 14px;font:700 .62rem Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.grid button,#sobre{transition:none}}
+
+/* ===== MANUAL v2 · minimalista ===== */
+:root{--noche:#0a1029;--marfil:#f6efe0;--coral:#ff7a6b;--sol:#ffc94a;--bruma:#8fa3d9;--linea:rgba(246,239,224,.14);--suave:#98a3cc}
+body{background:var(--noche)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 100% 0,rgba(143,163,217,.10),transparent 70%);z-index:0}
+.mb-top{border-bottom:1px solid var(--linea)}
+.mb-top .logo i{background:none;border:1px solid var(--coral);color:var(--coral);width:28px;height:28px}
+.portada{padding:56px 0 4px}
+h1{font-weight:400;letter-spacing:-.035em}
+h1 em{background:none;color:var(--coral);-webkit-text-fill-color:var(--coral);font-style:italic;font-weight:400}
+.lema{color:var(--suave);font-size:1.05rem}
+.portada .rayas{width:64px;height:2px;margin:30px 0 0;border-radius:0}
+.portada .rayas span{display:none}.portada .rayas span:first-child{display:block;background:var(--coral)!important}
+#sobre{border-radius:6px;box-shadow:0 30px 60px -30px #000,0 0 0 1px rgba(255,255,255,.06);background:linear-gradient(160deg,transparent 49.5%,#0001 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49.5%,#0001 50%,transparent 51%) right/50% 100% no-repeat,var(--marfil);border-bottom:0}
+#sobre span{background:none;border:1px solid var(--coral);color:var(--coral);width:68px;height:68px;line-height:66px;font-size:1.4rem}
+p.carta:first-child{font-size:1.25rem;color:var(--marfil)}p.carta{color:#cfd6ee}
+.sec{margin:64px 0 20px;border-top:1px solid var(--linea)}.sec b{color:var(--coral);font-weight:700;letter-spacing:.3em}.sec h2{font-weight:400}
+.clocks div,.clocks div.dia{background:none;border:1px solid var(--linea);border-radius:6px;color:var(--suave)}
+.clocks div::after{display:none}
+.clocks div b{font-weight:400;color:var(--marfil)}
+.clocks div.dia{background:var(--marfil);border-color:var(--marfil);color:#6a5a3a}.clocks div.dia b{color:var(--noche)}
+.clocks i{width:14px;height:14px;box-shadow:none!important;background:var(--sol)}
+.clocks div:not(.dia) i{background:none;border:1.5px solid var(--bruma);box-shadow:inset -5px -2px 0 0 var(--bruma)!important}
+#dif{color:var(--marfil)}
+.ruta-wrap,#escena{border-radius:6px;border:1px solid var(--linea);background:none}
+#km{color:var(--coral)}
+.grid{gap:0;border-top:1px solid var(--linea);border-left:1px solid var(--linea);grid-template-columns:repeat(5,1fr)}
+@media (max-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:360px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid button,.grid button:nth-child(n){position:relative;aspect-ratio:1/1;border-radius:0;box-shadow:none;background:none;color:var(--marfil);border-right:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:10px 10px 9px;font:400 clamp(1.6rem,7vw,2.4rem)/1 Fraunces,serif;letter-spacing:-.03em;transition:background .25s,color .25s}
+.grid button::before{display:none}
+.grid button small{color:var(--coral);opacity:1;font-size:.54rem;letter-spacing:.18em}
+.grid button:not(.locked):hover{transform:none;box-shadow:none;background:var(--marfil);color:var(--noche)}
+.grid button:not(.locked):hover small{color:var(--noche)}
+.grid button.locked,.grid button.locked:nth-child(n){background:none;color:#4a5584;box-shadow:none}
+.grid button.locked small{color:#4a5584}
+.grid button.seen,.grid button.seen:nth-child(n){filter:none;background:rgba(255,201,74,.08);color:var(--sol)}
+.grid button.seen small{color:var(--sol)}
+.grid button.last,.grid button.last:nth-child(n){grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:center;padding:26px 18px;background:none;color:var(--marfil);border-top:0;font-size:2.4rem}
+.grid button.last::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--coral),var(--sol))}
+.grid button.last.locked{color:#4a5584}
+dialog{--tc:#ff7a6b!important;border-radius:8px;background:var(--marfil)}
+dialog .kk i{color:#ff7a6b}
+dialog .kk::after{width:22px;height:2px;border-radius:0;background:#ff7a6b}
+dialog h2{font-weight:400}
+dialog button#x{border-radius:0;background:var(--noche);letter-spacing:.2em;font-size:.68rem;padding:13px 26px}
+dialog button#x:hover{background:#ff7a6b;color:var(--noche)}
+.paleta{border-radius:6px;grid-template-columns:repeat(5,1fr);border:1px solid var(--linea)}
+.paleta div{min-height:150px}
+.tipo>div,.voz{border-radius:6px;background:none}
+.tipo .aa{font-weight:400}
+footer#firma b{font-weight:400}
+#musica{border-radius:0;background:rgba(10,16,41,.85);letter-spacing:.2em}
+@media (max-width:560px){.paleta{grid-template-columns:repeat(5,1fr)}.paleta div{min-height:110px;padding:8px 5px;font-size:.5rem}.paleta div b{font-size:.78rem}}
 </style>
 </head>
 <body>
 <canvas class="sky" id="sky" aria-hidden="true"></canvas>
 <main>
-<div class="mb-top"><span class="logo"><i>M</i>Navidad Mafe</span><span>Manual · 2026</span></div>
+<div class="mb-top"><span class="logo"><i>M</i>Navidad Mafe</span><span>Navidad · 2026</span></div>
 <header class="portada">
 <p class="kicker">Correo aéreo · Bogotá → Adelaide</p>
 <h1>Feliz Navidad adelantada,<em>Mafe</em></h1>
@@ -354,10 +408,6 @@ footer#firma small{display:block;margin-top:20px;font:700 .62rem Karla,sans-seri
 <div class="sec"><b>03</b><h2>Quién te espera</h2><small>Lámina I</small></div><figure id="escena" aria-live="polite"></figure>
 <section id="coleccion" hidden><div class="sec"><b>04</b><h2>Lo que llevas ganado</h2><small>Colección</small></div><h3></h3><div id="gan"></div></section>
 <div class="sec"><b>05</b><h2>Las 25 postales</h2><small>Diciembre 2026</small></div><div class="grid" id="g"></div>
-<div class="sec"><b>06</b><h2>Manual de esta Navidad</h2><small>Identidad</small></div><div class="manual"><div class="paleta" aria-label="Paleta de color">
-<div style="background:#0b1230;color:#a9b5dd"><b>Noche</b>#0B1230</div><div style="background:#ff7a6b;color:#2a0d12"><b>Coral</b>#FF7A6B</div><div style="background:#ffc94a;color:#3a2a05"><b>Sol</b>#FFC94A</div><div style="background:#8fd3ee;color:#0b2a3a"><b>Cielo</b>#8FD3EE</div><div style="background:#b79ae6;color:#21113f"><b>Ciruela</b>#B79AE6</div><div style="background:#fbf3df;color:#16234a"><b>Crema</b>#FBF3DF</div></div>
-<div class="tipo"><div><div class="aa">Aa</div><small>Fraunces · Títulos</small><p>Con serifa y cursiva, para lo que se dice con cariño.</p></div><div><div class="bb">Aa</div><small>Karla · Texto</small><p>Sencilla y clara, para leer sin esfuerzo.</p></div></div>
-<div class="voz"><small>Tono de voz</small><p>Cálido, cercano y sin presión. Se habla como entre amigos que se aprecian.</p></div></div>
 <footer id="firma">Con cariño, desde Bogotá.<b>RedOne</b><small>Hecho a mano · Navidad 2026</small></footer>
 <button id="musica" hidden>Música</button>
 </main>
